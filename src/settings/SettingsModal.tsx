@@ -56,7 +56,7 @@ interface Props {
   livekitRoom?: LivekitRoom;
 }
 
-export const defaultSettingsTab: SettingsTab = "audio";
+export const defaultSettingsTab: SettingsTab = "media_quality";
 
 export const SettingsModal: FC<Props> = ({
   open,
