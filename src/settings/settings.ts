@@ -137,3 +137,44 @@ export const alwaysShowIphoneEarpiece = new Setting<boolean>(
   "always-show-iphone-earpiece",
   false,
 );
+
+// Media quality user preferences
+export const videoResolution = new Setting<"low" | "medium" | "high">(
+  "video-resolution",
+  "medium",
+);
+
+export const videoFramerate = new Setting<15 | 30 | 60>(
+  "video-framerate",
+  30,
+);
+
+export const videoBitrate = new Setting<number | null>(
+  "video-bitrate",
+  null, // null means use preset default
+);
+
+export const audioQuality = new Setting<"low" | "medium" | "high" | "music">(
+  "audio-quality",
+  "high",
+);
+
+export const audioStereo = new Setting<boolean>(
+  "audio-stereo",
+  false,
+);
+
+export const screenshareQuality = new Setting<"medium" | "high" | "ultra">(
+  "screenshare-quality",
+  "high",
+);
+
+export const screenshareFramerate = new Setting<15 | 30 | 60>(
+  "screenshare-framerate",
+  30,
+);
+
+export const screenshareBitrate = new Setting<number | null>(
+  "screenshare-bitrate",
+  null, // null means use preset default
+);

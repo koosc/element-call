@@ -28,7 +28,7 @@ import {
   switchMap,
 } from "rxjs";
 
-import { defaultLiveKitOptions } from "./options";
+import { defaultLiveKitOptions, createLiveKitOptions } from "./options";
 import { type SFUConfig } from "./openIDSFU";
 import { type MuteStates } from "../room/MuteStates";
 import { useMediaDevices } from "../MediaDevicesContext";
@@ -48,6 +48,7 @@ import { useUrlParams } from "../UrlParams";
 import { useInitial } from "../useInitial";
 import { getValue } from "../utils/observable";
 import { type SelectedDevice } from "../state/MediaDevices";
+import { Config } from "../config/Config";
 
 interface UseLivekitResult {
   livekitRoom?: Room;
@@ -101,15 +102,16 @@ export function useLivekit(
       };
     }
 
+    const config = Config.get();
     const roomOptions: RoomOptions = {
-      ...defaultLiveKitOptions,
+      ...createLiveKitOptions(config),
       videoCaptureDefaults: {
-        ...defaultLiveKitOptions.videoCaptureDefaults,
+        ...createLiveKitOptions(config).videoCaptureDefaults,
         deviceId: getValue(devices.videoInput.selected$)?.id,
         processor,
       },
       audioCaptureDefaults: {
-        ...defaultLiveKitOptions.audioCaptureDefaults,
+        ...createLiveKitOptions(config).audioCaptureDefaults,
         deviceId: initialAudioInputId,
       },
       audioOutput: {
