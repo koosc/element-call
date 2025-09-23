@@ -7,7 +7,7 @@ Please see LICENSE in the repository root for full details.
 
 import { type ChangeEvent, type FC, useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Root as Form, Heading, InlineField, Label, RadioControl, Separator } from "@vector-im/compound-web";
+import { Root as Form, InlineField, Label, RadioControl, Separator } from "@vector-im/compound-web";
 
 import { FieldRow, InputField } from "../input/Input";
 import {
@@ -62,70 +62,82 @@ export const MediaQualitySettingsTab: FC = () => {
 
   return (
     <Form>
-      <Heading as="h3" size="sm">{t("settings.media_quality.video_section")}</Heading>
+      <h4>{t("settings.media_quality.video_section")}</h4>
       
-      <Label>{t("settings.media_quality.video_resolution")}</Label>
-      <InlineField>
-        <RadioControl
-          name={videoResolutionId}
-          checked={resolution === "low"}
-          onChange={onResolutionChange}
-          value="low"
-        >
-          {t("settings.media_quality.resolution_low")}
-        </RadioControl>
+      <h5>{t("settings.media_quality.video_resolution")}</h5>
+      <InlineField
+        name={videoResolutionId}
+        control={
+          <RadioControl
+            checked={resolution === "low"}
+            onChange={onResolutionChange}
+            value="low"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_low")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={videoResolutionId}
-          checked={resolution === "medium"}
-          onChange={onResolutionChange}
-          value="medium"
-        >
-          {t("settings.media_quality.resolution_medium")}
-        </RadioControl>
+      <InlineField
+        name={videoResolutionId}
+        control={
+          <RadioControl
+            checked={resolution === "medium"}
+            onChange={onResolutionChange}
+            value="medium"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_medium")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={videoResolutionId}
-          checked={resolution === "high"}
-          onChange={onResolutionChange}
-          value="high"
-        >
-          {t("settings.media_quality.resolution_high")}
-        </RadioControl>
+      <InlineField
+        name={videoResolutionId}
+        control={
+          <RadioControl
+            checked={resolution === "high"}
+            onChange={onResolutionChange}
+            value="high"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_high")}</Label>
       </InlineField>
 
-      <Label>{t("settings.media_quality.video_framerate")}</Label>
-      <InlineField>
-        <RadioControl
-          name={videoFramerateId}
-          checked={framerate === 15}
-          onChange={onFramerateChange}
-          value="15"
-        >
-          15 fps
-        </RadioControl>
+      <h5>{t("settings.media_quality.video_framerate")}</h5>
+      <InlineField
+        name={videoFramerateId}
+        control={
+          <RadioControl
+            checked={framerate === 15}
+            onChange={onFramerateChange}
+            value="15"
+          />
+        }
+      >
+        <Label>15 fps</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={videoFramerateId}
-          checked={framerate === 30}
-          onChange={onFramerateChange}
-          value="30"
-        >
-          30 fps
-        </RadioControl>
+      <InlineField
+        name={videoFramerateId}
+        control={
+          <RadioControl
+            checked={framerate === 30}
+            onChange={onFramerateChange}
+            value="30"
+          />
+        }
+      >
+        <Label>30 fps</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={videoFramerateId}
-          checked={framerate === 60}
-          onChange={onFramerateChange}
-          value="60"
-        >
-          60 fps
-        </RadioControl>
+      <InlineField
+        name={videoFramerateId}
+        control={
+          <RadioControl
+            checked={framerate === 60}
+            onChange={onFramerateChange}
+            value="60"
+          />
+        }
+      >
+        <Label>60 fps</Label>
       </InlineField>
 
       <FieldRow>
@@ -145,48 +157,56 @@ export const MediaQualitySettingsTab: FC = () => {
 
       <Separator />
 
-      <Heading as="h3" size="sm">{t("settings.media_quality.audio_section")}</Heading>
+      <h4>{t("settings.media_quality.audio_section")}</h4>
       
-      <Label>{t("settings.media_quality.audio_quality")}</Label>
-      <InlineField>
-        <RadioControl
-          name={audioQualityId}
-          checked={quality === "low"}
-          onChange={onQualityChange}
-          value="low"
-        >
-          {t("settings.media_quality.quality_low")}
-        </RadioControl>
+      <h5>{t("settings.media_quality.audio_quality")}</h5>
+      <InlineField
+        name={audioQualityId}
+        control={
+          <RadioControl
+            checked={quality === "low"}
+            onChange={onQualityChange}
+            value="low"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.quality_low")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={audioQualityId}
-          checked={quality === "medium"}
-          onChange={onQualityChange}
-          value="medium"
-        >
-          {t("settings.media_quality.quality_medium")}
-        </RadioControl>
+      <InlineField
+        name={audioQualityId}
+        control={
+          <RadioControl
+            checked={quality === "medium"}
+            onChange={onQualityChange}
+            value="medium"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.quality_medium")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={audioQualityId}
-          checked={quality === "high"}
-          onChange={onQualityChange}
-          value="high"
-        >
-          {t("settings.media_quality.quality_high")}
-        </RadioControl>
+      <InlineField
+        name={audioQualityId}
+        control={
+          <RadioControl
+            checked={quality === "high"}
+            onChange={onQualityChange}
+            value="high"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.quality_high")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={audioQualityId}
-          checked={quality === "music"}
-          onChange={onQualityChange}
-          value="music"
-        >
-          {t("settings.media_quality.quality_music")}
-        </RadioControl>
+      <InlineField
+        name={audioQualityId}
+        control={
+          <RadioControl
+            checked={quality === "music"}
+            onChange={onQualityChange}
+            value="music"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.quality_music")}</Label>
       </InlineField>
 
       <FieldRow>
@@ -202,70 +222,82 @@ export const MediaQualitySettingsTab: FC = () => {
 
       <Separator />
 
-      <Heading as="h3" size="sm">{t("settings.media_quality.screenshare_section")}</Heading>
+      <h4>{t("settings.media_quality.screenshare_section")}</h4>
       
-      <Label>{t("settings.media_quality.screenshare_quality")}</Label>
-      <InlineField>
-        <RadioControl
-          name={screenshareQualityId}
-          checked={ssQuality === "medium"}
-          onChange={onSSQualityChange}
-          value="medium"
-        >
-          {t("settings.media_quality.resolution_medium")}
-        </RadioControl>
+      <h5>{t("settings.media_quality.screenshare_quality")}</h5>
+      <InlineField
+        name={screenshareQualityId}
+        control={
+          <RadioControl
+            checked={ssQuality === "medium"}
+            onChange={onSSQualityChange}
+            value="medium"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_medium")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={screenshareQualityId}
-          checked={ssQuality === "high"}
-          onChange={onSSQualityChange}
-          value="high"
-        >
-          {t("settings.media_quality.resolution_high")}
-        </RadioControl>
+      <InlineField
+        name={screenshareQualityId}
+        control={
+          <RadioControl
+            checked={ssQuality === "high"}
+            onChange={onSSQualityChange}
+            value="high"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_high")}</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={screenshareQualityId}
-          checked={ssQuality === "ultra"}
-          onChange={onSSQualityChange}
-          value="ultra"
-        >
-          {t("settings.media_quality.resolution_ultra")}
-        </RadioControl>
+      <InlineField
+        name={screenshareQualityId}
+        control={
+          <RadioControl
+            checked={ssQuality === "ultra"}
+            onChange={onSSQualityChange}
+            value="ultra"
+          />
+        }
+      >
+        <Label>{t("settings.media_quality.resolution_ultra")}</Label>
       </InlineField>
 
-      <Label>{t("settings.media_quality.screenshare_framerate")}</Label>
-      <InlineField>
-        <RadioControl
-          name={screenshareFramerateId}
-          checked={ssFramerate === 15}
-          onChange={onSSFramerateChange}
-          value="15"
-        >
-          15 fps
-        </RadioControl>
+      <h5>{t("settings.media_quality.screenshare_framerate")}</h5>
+      <InlineField
+        name={screenshareFramerateId}
+        control={
+          <RadioControl
+            checked={ssFramerate === 15}
+            onChange={onSSFramerateChange}
+            value="15"
+          />
+        }
+      >
+        <Label>15 fps</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={screenshareFramerateId}
-          checked={ssFramerate === 30}
-          onChange={onSSFramerateChange}
-          value="30"
-        >
-          30 fps
-        </RadioControl>
+      <InlineField
+        name={screenshareFramerateId}
+        control={
+          <RadioControl
+            checked={ssFramerate === 30}
+            onChange={onSSFramerateChange}
+            value="30"
+          />
+        }
+      >
+        <Label>30 fps</Label>
       </InlineField>
-      <InlineField>
-        <RadioControl
-          name={screenshareFramerateId}
-          checked={ssFramerate === 60}
-          onChange={onSSFramerateChange}
-          value="60"
-        >
-          60 fps
-        </RadioControl>
+      <InlineField
+        name={screenshareFramerateId}
+        control={
+          <RadioControl
+            checked={ssFramerate === 60}
+            onChange={onSSFramerateChange}
+            value="60"
+          />
+        }
+      >
+        <Label>60 fps</Label>
       </InlineField>
 
       <FieldRow>
