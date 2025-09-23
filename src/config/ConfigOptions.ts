@@ -97,6 +97,66 @@ export interface ConfigOptions {
   };
 
   /**
+   * Configurable media quality settings for audio and video.
+   */
+  media_quality?: {
+    /**
+     * Video quality settings.
+     */
+    video?: {
+      /**
+       * Video resolution preset: "low" (360p), "medium" (720p), "high" (1080p).
+       */
+      resolution?: "low" | "medium" | "high";
+
+      /**
+       * Video frame rate: 15, 30, or 60 fps.
+       */
+      framerate?: 15 | 30 | 60;
+
+      /**
+       * Video bitrate in kbps. If not specified, uses preset defaults.
+       */
+      bitrate?: number;
+    };
+
+    /**
+     * Audio quality settings.
+     */
+    audio?: {
+      /**
+       * Audio quality preset: "low", "medium", "high", "music".
+       */
+      quality?: "low" | "medium" | "high" | "music";
+
+      /**
+       * Whether to enable stereo audio.
+       */
+      stereo?: boolean;
+    };
+
+    /**
+     * Screen share quality settings.
+     */
+    screenshare?: {
+      /**
+       * Screen share quality preset: "medium" (720p), "high" (1080p), "ultra" (1440p).
+       */
+      quality?: "medium" | "high" | "ultra";
+
+      /**
+       * Screen share frame rate: 15, 30, or 60 fps.
+       */
+      framerate?: 15 | 30 | 60;
+
+      /**
+       * Screen share bitrate in kbps. If not specified, uses preset defaults.
+       */
+      bitrate?: number;
+    };
+  };
+
+  /**
    * Whether upon entering a room, the user should be prompted to launch the
    * native mobile app. (Affects only Android and iOS.)
    *
@@ -167,6 +227,20 @@ export interface ResolvedConfigOptions extends ConfigOptions {
     enable_audio: boolean;
     enable_video: boolean;
   };
+  media_quality: {
+    video: {
+      resolution: "low" | "medium" | "high";
+      framerate: 15 | 30 | 60;
+    };
+    audio: {
+      quality: "low" | "medium" | "high" | "music";
+      stereo: boolean;
+    };
+    screenshare: {
+      quality: "medium" | "high" | "ultra";
+      framerate: 15 | 30 | 60;
+    };
+  };
   app_prompt: boolean;
 }
 
@@ -184,6 +258,20 @@ export const DEFAULT_CONFIG: ResolvedConfigOptions = {
   media_devices: {
     enable_audio: true,
     enable_video: true,
+  },
+  media_quality: {
+    video: {
+      resolution: "medium",
+      framerate: 30,
+    },
+    audio: {
+      quality: "high",
+      stereo: false,
+    },
+    screenshare: {
+      quality: "high",
+      framerate: 30,
+    },
   },
   app_prompt: true,
 };

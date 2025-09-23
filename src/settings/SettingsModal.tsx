@@ -26,6 +26,7 @@ import {
   developerMode,
 } from "./settings";
 import { PreferencesSettingsTab } from "./PreferencesSettingsTab";
+import { MediaQualitySettingsTab } from "./MediaQualitySettingsTab";
 import { Slider } from "../Slider";
 import { DeviceSelection } from "./DeviceSelection";
 import { useTrackProcessor } from "../livekit/TrackProcessorContext";
@@ -38,6 +39,7 @@ import { useBehavior } from "../useBehavior";
 type SettingsTab =
   | "audio"
   | "video"
+  | "media_quality"
   | "profile"
   | "preferences"
   | "feedback"
@@ -54,7 +56,7 @@ interface Props {
   livekitRoom?: LivekitRoom;
 }
 
-export const defaultSettingsTab: SettingsTab = "audio";
+export const defaultSettingsTab: SettingsTab = "media_quality";
 
 export const SettingsModal: FC<Props> = ({
   open,
@@ -183,6 +185,12 @@ export const SettingsModal: FC<Props> = ({
     ),
   };
 
+  const mediaQualityTab: Tab<SettingsTab> = {
+    key: "media_quality",
+    name: t("settings.media_quality_tab_title"),
+    content: <MediaQualitySettingsTab />,
+  };
+
   const preferencesTab: Tab<SettingsTab> = {
     key: "preferences",
     name: t("common.preferences"),
@@ -207,7 +215,7 @@ export const SettingsModal: FC<Props> = ({
     content: <DeveloperSettingsTab client={client} livekitRoom={livekitRoom} />,
   };
 
-  const tabs = [audioTab, videoTab];
+  const tabs = [audioTab, videoTab, mediaQualityTab];
   if (widget === null) tabs.push(profileTab);
   tabs.push(preferencesTab);
   if (isRageshakeAvailable || import.meta.env.VITE_PACKAGE === "full") {
